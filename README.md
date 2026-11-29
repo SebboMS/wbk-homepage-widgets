@@ -254,23 +254,23 @@ danach wieder die drei. Geprüft per headless Chrome mit Datums-Mock an 12.11. 1
 und die Berater-Zeile im Markup auf die neuen Namen setzen.
 Der abgelaufene Eintrag zum 07.10.2026 (Cylia Büsching) ist samt Box und Span gelöscht.
 
-**Zweiter Eintrag (Stand 09.11.2026):** Die Donnerstags-Sprechstunde von Nicole Schneider fällt
-am **26. November 2026** aus („in der Konferenzwoche“; das Datum hat sie nicht genannt, es ist aus
-dem Schulkalender erschlossen: KW 48 mit Konferenzen an vier Tagen, Do 13.30 BB-Konferenz ARS;
-Sebastian hat den Eintrag am 09.11.2026 freigegeben). Hinweis-Boxen `wbk-alg-ms-ns-2611` und
-`wbk-beg-ms-ns-2611`, die Donnerstagszeilen `wbk-alg-ms-ns-line` und `wbk-beg-ms-ns-line` werden
-durchgestrichen (`line-cancelled`). Fenster Do 19.11.2026, 14.30 Uhr (Ende ihrer Sprechstunde
-davor) bis Do 26.11.2026, 14.30 Uhr. Geprüft an 19.11. 14.29 (aus), 14.30 (an), 24.11. (an),
-26.11. 14.29 (an), 14.30 (aus), 03.12. (aus). Danach Boxen, Array-Eintrag und die
-`…-ns-line`-Spans per Klartext-Ersetzung entfernen.
+**Zweiter Eintrag (Stand 29.11.2026):** Die Montags-Sprechstunde von Annabelle Aufdemkamp fällt am
+**Mo 30.11.2026** aus (Sebastian, 29.11.2026, kurzfristig). Den Grund nennen weder Hinweistext noch
+Code-Kommentar noch Commit-Nachricht, weil das Repo öffentlich lesbar ist. Hinweis-Boxen
+`wbk-alg-ms-adk-3011` und `wbk-beg-ms-adk-3011`, die Montagszeilen `…-adk-line` werden durchgestrichen.
+Fenster ab sofort (29.11., es gibt keinen Termin davor) bis Mo 30.11.2026, 11.30 Uhr. Geprüft per headless
+Chrome mit Datums-Mock an 28.11. 23.59 (aus), 29.11. 12.00, 30.11. 10.00 und 11.29 (an), 30.11. 11.30 und
+07.12. (aus), 14.01.2027 (nur der Eintrag zum 14.01. aktiv). Danach Boxen und Array-Eintrag entfernen; die
+`…-adk-line`-Spans bleiben, sie gehören zur Montagszeile. Der abgelaufene Eintrag zum 26.11.2026 (Nicole
+Schneider, Konferenzwoche) ist samt Boxen gelöscht.
 
 **Dritter Eintrag (Stand 12.11.2026):** Am **Do 14.01.2027** fällt die Sprechstunde von Nicole Schneider
 aus, weil am Abend der Info- und Beratungsabend stattfindet (Sebastian, 12.11.2026). Hinweis-Boxen
 `wbk-alg-ms-ns-1401` und `wbk-beg-ms-ns-1401` verweisen auf den Abend ab 18.00 Uhr (Text durch den
 Humanizer), die Donnerstagszeilen werden durchgestrichen. Fenster Do 07.01.2027, 14.30 Uhr, bis Do
 14.01.2027, 14.30 Uhr. Geprüft an 07.01. 14.29 (aus), 14.30 (an), 12.01., 14.01. 14.29 (an), 14.30 (aus)
-und am 24.11.2026 (nur der Eintrag zum 26.11. aktiv). Die `…-ns-line`-Spans erst entfernen, wenn beide
-Einträge abgelaufen sind.
+und am 24.11.2026 (nur der Eintrag zum 26.11. aktiv). Nach Ablauf Boxen, Array-Eintrag und die
+`…-ns-line`-Spans per Klartext-Ersetzung entfernen (seit 29.11.2026 nutzt nur noch dieser Eintrag die Spans).
 
 Getestet wird mit `preview.html` (lokal, nicht im Repo): dort lässt sich ein beliebiges Datum
 simulieren, ohne die Systemuhr zu stellen. Die Seite setzt die Uhrzeit fest auf 12.00 Uhr; für

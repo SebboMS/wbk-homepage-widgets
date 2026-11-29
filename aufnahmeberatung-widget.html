@@ -169,10 +169,10 @@
   <div id="wbk-beg-ms" class="wbk-screen">
     <div class="prog"><div class="dot done"> </div><div class="dot done"> </div><div class="dot on"> </div></div>
     <button class="back">&#8592; zur&#252;ck</button>
-    <!-- Ausfall Sprechstunde Nicole Schneider am 26.11.2026, Konferenzwoche (datumsgesteuert, siehe Script unten) -->
-    <div id="wbk-beg-ms-ns-2611" class="notice-warn">
+    <!-- Ausfall-Hinweise (datumsgesteuert, siehe Script unten) -->
+    <div id="wbk-beg-ms-adk-3011" class="notice-warn">
       <span class="nw-icon">&#9888;&#65039;</span>
-      <span class="nw-text">Am <strong>Donnerstag, 26. November 2026</strong>, f&#228;llt die Sprechstunde von Nicole Schneider aus. Bitte kommt zu einer anderen Sprechzeit.</span>
+      <span class="nw-text">Am <strong>Montag, 30. November 2026</strong>, f&#228;llt die Sprechstunde von Annabelle Aufdemkamp aus. Bitte kommt zu einer anderen Sprechzeit.</span>
     </div>
     <div id="wbk-beg-ms-ns-1401" class="notice-warn">
       <span class="nw-icon">&#9888;&#65039;</span>
@@ -221,10 +221,10 @@
   <div id="wbk-alg-ms" class="wbk-screen">
     <div class="prog"><div class="dot done"> </div><div class="dot done"> </div><div class="dot on"> </div></div>
     <button class="back">&#8592; zur&#252;ck</button>
-    <!-- Ausfall Sprechstunde Nicole Schneider am 26.11.2026, Konferenzwoche (datumsgesteuert, siehe Script unten) -->
-    <div id="wbk-alg-ms-ns-2611" class="notice-warn">
+    <!-- Ausfall-Hinweise (datumsgesteuert, siehe Script unten) -->
+    <div id="wbk-alg-ms-adk-3011" class="notice-warn">
       <span class="nw-icon">&#9888;&#65039;</span>
-      <span class="nw-text">Am <strong>Donnerstag, 26. November 2026</strong>, f&#228;llt die Sprechstunde von Nicole Schneider aus. Bitte komm zu einer anderen Sprechzeit.</span>
+      <span class="nw-text">Am <strong>Montag, 30. November 2026</strong>, f&#228;llt die Sprechstunde von Annabelle Aufdemkamp aus. Bitte komm zu einer anderen Sprechzeit.</span>
     </div>
     <div id="wbk-alg-ms-ns-1401" class="notice-warn">
       <span class="nw-icon">&#9888;&#65039;</span>
@@ -414,13 +414,12 @@
       textSwaps: [{ id: 'wbk-alg-ms-berater', text: 'Nicole Schneider, Philipp Terwey oder Annabelle Aufdemkamp' }],
       showFrom:  new Date(2026, 10, 23, 11, 30),
       hideAfter: new Date(2026, 11, 19) },       // bis einschl. Fr, 18. Dezember 2026
-    /* Do 26.11.2026: Sprechstunde Nicole Schneider faellt aus (Konferenzwoche; Datum aus dem
-       Schulkalender erschlossen, von Sebastian am 09.11.2026 freigegeben). */
-    { noticeIds: ['wbk-alg-ms-ns-2611', 'wbk-beg-ms-ns-2611'],
-      lineIds:   ['wbk-alg-ms-ns-line', 'wbk-beg-ms-ns-line'],
+    /* Mo 30.11.2026: Sprechstunde Annabelle Aufdemkamp faellt aus (Sebastian, 29.11.2026). */
+    { noticeIds: ['wbk-alg-ms-adk-3011', 'wbk-beg-ms-adk-3011'],
+      lineIds:   ['wbk-alg-ms-adk-line', 'wbk-beg-ms-adk-line'],
       lineClass: 'line-cancelled',
-      showFrom:  new Date(2026, 10, 19, 14, 30), // nach ihrer Sprechstunde Do, 19. November 2026
-      hideAfter: new Date(2026, 10, 26, 14, 30) }, // nach dem Ende der ausfallenden Sprechstunde
+      showFrom:  new Date(2026, 10, 29),           // sofort (ihr erster Termin, keiner davor)
+      hideAfter: new Date(2026, 10, 30, 11, 30) }, // nach dem Ende der ausfallenden Sprechstunde
     /* Do 14.01.2027: Sprechstunde Nicole Schneider faellt aus (Info- und Beratungsabend am
        selben Tag ab 18.00 Uhr; Sebastian, 12.11.2026). */
     { noticeIds: ['wbk-alg-ms-ns-1401', 'wbk-beg-ms-ns-1401'],
