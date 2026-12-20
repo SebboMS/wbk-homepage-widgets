@@ -70,6 +70,10 @@ eigenen Gestaltung. Klappt das Laden nicht, zeigt sie ihre feste Liste. Eine Res
 - Ein Ausfall nennt auf der Homepage die Person über die `lineIds` (`wbk-alg-ms-xx-line`). Ohne Hinweis-Box
   (`line-hidden`) verschwindet die Zeile dort einfach, wie im Widget.
 - Verzögerung: bis zu einer Stunde, bis das Verwaltungsportal die neue Datei auf den Server der Homepage legt.
+- **Reine Hinweise (seit 20.12.2026):** Einträge in `ausfaelle` mit `"art": "hinweis"` und leerem `betrifft` sperren
+  keinen Termin; die Homepage zeigt nur den Text über den Sprechzeiten. `daten.py` erzeugt sie aus den Termin-Bannern
+  (`terminBanner`, z. B. Info- und Beratungsabend) und aus `zeigenAb` der Ferien-Banner (Ferienhinweis vor dem
+  Ferienbeginn). So geht es ohne Änderung am Homepage-Skript (dessen Prüfsumme steht in der CSP der `.htaccess`).
 
 Warum so und nicht umgekehrt: Das Widget läuft live auf wbk.ms. Es aus einer Datendatei aufzubauen, hätte es
 umgebaut; so bleibt es unverändert, und die Homepage folgt ihm. Eine Datenbank (Martins MySQL) wäre erst nötig, wenn
@@ -78,9 +82,12 @@ mehrere Personen über ein Formular eintragen sollen; die Homepage könnte dann 
 ## Update-Workflow
 
 1. Widget-HTML hier im Repo anpassen.
-2. Commit + Push auf `main`.
-3. Nach ~5 Minuten auf https://wbk.ms/was-zeichnet-uns-aus/ prüfen (dort ist das Widget
-   eingebunden) – kein Eingriff in WordPress nötig.
+2. Commit + Push auf `main` (der Hook schreibt `sprechzeiten.json`).
+3. Seit dem 01.12.2026 läuft auf wbk.ms die neue Homepage; die alte WordPress-Seite mit dem Widget
+   (`/was-zeichnet-uns-aus/`) leitet auf `https://wbk.ms/#beratung` um. Sichtbar wird eine Änderung also nur über die
+   Datendatei: nach bis zu einer Stunde `https://wbk.ms/sprechzeiten.json` und den Abschnitt Beratung der Startseite
+   prüfen. Vorher lokal testen: Startseite aus dem AG-Repo mit der neuen Datei servieren und mit `?jetzt=2026-12-21T10:30`
+   die Zeitpunkte durchgehen.
 
 ## Ferienmodus: vor den Sommerferien anpassen
 
@@ -134,7 +141,8 @@ und beides nach Ablauf wieder entfernen.
 **Termin-Banner** (Veranstaltungen) laufen über dieselbe Klasse mit eigenem Script-Array `terminBanner`
 (`id`, `von`, `bis`), das wie `ferienBanner` abgearbeitet wird. Sie stehen im Markup **vor** den
 Ferien-Bannern, damit die Veranstaltung oben steht, wenn beide zugleich sichtbar sind. `daten.py` liest
-sie nicht, die neue Homepage zeigt sie also nicht. Uhrzeiten im Text als „18.00 Uhr“ schreiben, sonst
+sie seit 20.12.2026 als reine Hinweise (siehe „Datendatei“), die Homepage zeigt sie im selben Zeitfenster über den
+Sprechzeiten (Sebastian: der Abend gehört auch zu den Beratungszeiten). Uhrzeiten im Text als „18.00 Uhr“ schreiben, sonst
 blockiert `pruefen.py` („ab 18 Uhr“ gilt dort als unvollständige Uhrzeit).
 
 **Aktuell (Stand 12.11.2026):** `wbk-infoabend-2701`, Info- und Beratungsabend Do 14.01.2027 ab 18.00 Uhr
@@ -146,18 +154,22 @@ dem Weihnachtsbanner), 07.01., 14.01. 23.59 (an), 15.01. 00.00 (aus). Danach Ban
 **Ferienhinweise** (keine Sprechstunden in den Ferien) laufen über dieses Banner, nicht über
 `ausfaelle`: Es steht über allen Screens und gilt damit für Münster, Rheine und die Sprechstunde
 für Geflüchtete zugleich. Je Ferien ein eigenes Banner (`id`) plus ein Eintrag im Script-Array
-`ferienBanner` (`id`, `von`, `bis`). Fenster: **ab dem Ende der letzten Sprechstunde vor den
-Ferien** (Sebastian, 15.10.2026: vorher steht der Hinweis Bewerber\*innen im Weg, die noch kommen
-wollen) bis zum Beginn des ersten Tages mit Sprechstunde danach. Im Text die Werktage der Ferien
-nennen und den ersten Tag mit regulären Sprechzeiten. Ferientermine aus
+`ferienBanner` (`id`, `zeigenAb`, `von`, `bis`). `von` ist das **Ende der letzten Sprechstunde vor den
+Ferien**: Ab da sperrt die Homepage alle Termine und zeigt kein „heute“ mehr. `bis` ist der Beginn des
+ersten Tages mit Sprechstunde danach. `zeigenAb` (seit 20.12.2026) zeigt den Hinweis schon vorher, ohne
+die letzten Sprechstunden zu sperren. Anlass: Sebastian, 20.12.2026: Ohne Hinweis sah es aus, als fände
+am Freitag in den Ferien noch Beratung statt. Damit ist die frühere Regel (15.10.2026: Hinweis erst ab
+dem Ende der letzten Sprechstunde, sonst stehe er im Weg) aufgehoben; der Hinweis nennt die Ferientage und
+stört die Termine davor nicht. Wie lange vorher er künftig erscheinen soll, ist offen (offener Punkt).
+Im Text die Werktage der Ferien nennen und den ersten Tag mit regulären Sprechzeiten. Ferientermine aus
 `unterrichtsplanung/semester-*.md` (Abschnitt „Rahmentermine“) im WBK-Ordner.
 
-**Aktuelle Einträge (Stand 15.10.2026):**
-
-| Banner | Ferien | Text | Fenster | Geprüft mit `preview.html` |
-| --- | --- | --- | --- | --- |
-| `wbk-herbstferien` | Sa 17.10.–Sa 31.10.2026 | „19. bis 30. Oktober 2026“, ab Mo 2. November | Fr 16.10.2026, 13.30 Uhr (Ende Freitags-Sprechstunde) bis einschl. 01.11.2026 | 16.10. 13.29 aus, 13.30 an, 01.11. 23.00 an, 02.11. aus |
-| `wbk-weihnachtsferien` | Mi 23.12.2026–Mi 06.01.2027 | „23. Dezember 2026 bis 6. Januar 2027“, ab Do 7. Januar | Di 22.12.2026, 18.30 Uhr (Ende Dienstags-Sprechstunde) bis einschl. 06.01.2027 | 22.12. 18.29 aus, 18.30 an, 24.12. an, 06.01. 23.00 an, 07.01. aus |
+**Aktueller Eintrag (Stand 20.12.2026):** `wbk-weihnachtsferien`, Ferien Mi 23.12.2026–Mi 06.01.2027,
+Text „23. Dezember 2026 bis 6. Januar 2027“, ab Do 7. Januar. `zeigenAb` 20.12.2026 (sofort), `von` Mo
+21.12.2026, 11.30 Uhr (Ende der Montags-Sprechstunde; die Dienstags-Sprechstunde am 22.12. fällt aus),
+`bis` 07.01.2027. Geprüft mit der Startseite aus dem AG-Repo und `?jetzt=` an 20.12. 12.00, 21.12. 10.30
+(„Jetzt geöffnet“), 21.12. 12.00 und 22.12. 19.00 (nächste Sprechstunde 7. Januar), 07.01. (aus). Der
+Herbstferien-Eintrag ist gelöscht.
 
 Nach Ablauf Banner und Array-Eintrag per Klartext-Ersetzung entfernen.
 
@@ -226,43 +238,29 @@ Termin mit falscher Zeit angezeigt oder durchgestrichen.
 Startpunkt das Ende der **vorangehenden** Sprechstunde derselben Berater\*in: Wer vorher auf die
 Seite schaut, plant ohnehin für den früheren Termin, und der Hinweis stünde nur unnötig im Weg.
 
-**Aktueller Eintrag (Stand 15.10.2026):** Die Freitags-Sprechstunde von Sebastian Aufdemkamp
-findet vom **20. November bis 18. Dezember 2026** nicht statt (Elternzeit). Sie wird in der Zeit
-**ganz ausgeblendet, ohne Hinweis-Box** (Sebastian, 15.10.2026: „Die findet dann einfach nicht
-statt.“). Die Freitagszeilen (`wbk-alg-ms-ak-line`, `wbk-beg-ms-ak-line`) bekommen `line-hidden`,
-in der Berater-Zeile (`wbk-alg-ms-berater`) ersetzt ein `textSwap` den Text durch „Nicole
-Schneider oder Philipp Terwey“. Der Zeilenumbruch `<br>` steht dafür **innerhalb** der Spans,
-sonst bliebe eine Leerzeile. Fenster ab Fr 13.11.2026, 13.30 Uhr (Ende der letzten regulären
-Sprechstunde davor) bis einschließlich 18.12.2026; danach Eintrag und Spans per
-Klartext-Ersetzung entfernen. Geprüft mit `preview.html` an 13.11. 12.00 (sichtbar), 13.11. 13.30,
-20.11., 18.12. (ausgeblendet), 19.12. (sichtbar). Die früheren Hinweis-Boxen `wbk-*-ms-ak-elternzeit` sind gelöscht.
+**Markierbare Zeilen:** Jede Münsteraner Sprechzeit außer der von Philipp Terwey stand schon einmal in einem
+`…-line`-Span; seit 20.12.2026 hat auch seine einen (`wbk-alg-ms-pt-line`, `wbk-beg-ms-pt-line`). Diese Spans
+bleiben stehen, auch wenn der Eintrag abgelaufen ist: `daten.py` liest daraus die Kennung der Person, und der
+nächste Ausfall braucht sie wieder. Die Elternzeit-Einträge (Freitag, 13.11.–18.12.2026) sind am 20.12.2026
+gelöscht.
 
 **Montags-Sprechstunde Annabelle Aufdemkamp (Stand 12.11.2026):** Mo 10.00 – 11.30 Uhr, vom
 **30. November 2026 bis 25. Januar 2027** (Semesterende; zum Sommersemester legt Sebastian die Sprechzeiten
-neu fest). Der erste angesetzte Termin am 23.11. entfällt, sie kann ihn nicht wahrnehmen. Die Zeile steht im
-Markup (`wbk-alg-ms-adk-line`, `wbk-beg-ms-adk-line`, `<br>` innerhalb der Spans) und wird außerhalb
-der Zeit über zwei `line-hidden`-Einträge ausgeblendet: bis Mo 23.11.2026, 11.30 Uhr, und ab Mo
-25.01.2027, 11.30 Uhr (offenes Ende 31.12.2027 als Platzhalter). Die Berater-Zeile nennt sie im Markup;
-die beiden Einträge setzen per `textSwap` den Text ohne sie. Wegen der Berater-Zeile ist der
-Elternzeit-Eintrag in zwei geteilt (bis und ab 23.11., 11.30 Uhr) und steht im Array **nach** den
-Annabelle-Einträgen, damit sein `textSwap` gewinnt. Berater-Zeile je Zeitraum: bis 13.11. 13.30 „Nicole
-Schneider, Sebastian Aufdemkamp oder Philipp Terwey“, bis 23.11. 11.30 „Nicole Schneider oder Philipp
-Terwey“, bis 18.12. „Nicole Schneider, Philipp Terwey oder Annabelle Aufdemkamp“, bis 25.01. alle vier,
-danach wieder die drei. Geprüft per headless Chrome mit Datums-Mock an 12.11. 16.00, 13.11. 13.29/13.30,
-23.11. 11.29/11.30, 18.12., 19.12., 25.01. 11.29/11.30, 05.02.2027.
-**Zum Sommersemester:** Zeile, Spans und alle vier Einträge entfernen bzw. auflösen (Klartext-Ersetzung)
+neu fest). Die Zeile steht im Markup (`wbk-alg-ms-adk-line`, `wbk-beg-ms-adk-line`, `<br>` innerhalb der
+Spans) und wird ab Mo 25.01.2027, 11.30 Uhr, über einen `line-hidden`-Eintrag ausgeblendet (offenes Ende
+31.12.2027 als Platzhalter); der Eintrag setzt per `textSwap` die Berater-Zeile ohne sie („Nicole Schneider,
+Sebastian Aufdemkamp oder Philipp Terwey“). Der Eintrag für die Zeit vor dem 23.11.2026 ist gelöscht.
+**Zum Sommersemester:** Zeile, Spans und den Eintrag entfernen bzw. auflösen (Klartext-Ersetzung)
 und die Berater-Zeile im Markup auf die neuen Namen setzen.
 Der abgelaufene Eintrag zum 07.10.2026 (Cylia Büsching) ist samt Box und Span gelöscht.
 
-**Zweiter Eintrag (Stand 29.11.2026):** Die Montags-Sprechstunde von Annabelle Aufdemkamp fällt am
-**Mo 30.11.2026** aus (Sebastian, 29.11.2026, kurzfristig). Den Grund nennen weder Hinweistext noch
-Code-Kommentar noch Commit-Nachricht, weil das Repo öffentlich lesbar ist. Hinweis-Boxen
-`wbk-alg-ms-adk-3011` und `wbk-beg-ms-adk-3011`, die Montagszeilen `…-adk-line` werden durchgestrichen.
-Fenster ab sofort (29.11., es gibt keinen Termin davor) bis Mo 30.11.2026, 11.30 Uhr. Geprüft per headless
-Chrome mit Datums-Mock an 28.11. 23.59 (aus), 29.11. 12.00, 30.11. 10.00 und 11.29 (an), 30.11. 11.30 und
-07.12. (aus), 14.01.2027 (nur der Eintrag zum 14.01. aktiv). Danach Boxen und Array-Eintrag entfernen; die
-`…-adk-line`-Spans bleiben, sie gehören zur Montagszeile. Der abgelaufene Eintrag zum 26.11.2026 (Nicole
-Schneider, Konferenzwoche) ist samt Boxen gelöscht.
+**Zweiter Eintrag (Stand 20.12.2026):** Die Dienstags-Sprechstunde von Philipp Terwey fällt am
+**Di 22.12.2026** aus (Sebastian, 20.12.2026). Hinweis-Boxen `wbk-alg-ms-pt-2212` und `wbk-beg-ms-pt-2212`,
+die Dienstagszeilen `…-pt-line` werden durchgestrichen. Fenster ab Di 15.12.2026, 18.30 Uhr (Ende seiner
+Sprechstunde davor, eingetragen am 20.12.) bis Di 22.12.2026, 18.30 Uhr. Weil das die letzte Sprechstunde vor
+den Weihnachtsferien war, beginnt das Ferienfenster (`von`) seitdem schon Mo 21.12., 11.30 Uhr. Danach Boxen
+und Array-Eintrag entfernen; die `…-pt-line`-Spans bleiben. Der abgelaufene Eintrag zum 30.11.2026 (Annabelle
+Aufdemkamp) ist samt Boxen gelöscht.
 
 **Dritter Eintrag (Stand 12.11.2026):** Am **Do 14.01.2027** fällt die Sprechstunde von Nicole Schneider
 aus, weil am Abend der Info- und Beratungsabend stattfindet (Sebastian, 12.11.2026). Hinweis-Boxen
@@ -270,7 +268,7 @@ aus, weil am Abend der Info- und Beratungsabend stattfindet (Sebastian, 12.11.20
 Humanizer), die Donnerstagszeilen werden durchgestrichen. Fenster Do 07.01.2027, 14.30 Uhr, bis Do
 14.01.2027, 14.30 Uhr. Geprüft an 07.01. 14.29 (aus), 14.30 (an), 12.01., 14.01. 14.29 (an), 14.30 (aus)
 und am 24.11.2026 (nur der Eintrag zum 26.11. aktiv). Nach Ablauf Boxen, Array-Eintrag und die
-`…-ns-line`-Spans per Klartext-Ersetzung entfernen (seit 29.11.2026 nutzt nur noch dieser Eintrag die Spans).
+`…-ns-line`-Spans bleiben (siehe „Markierbare Zeilen“).
 
 Getestet wird mit `preview.html` (lokal, nicht im Repo): dort lässt sich ein beliebiges Datum
 simulieren, ohne die Systemuhr zu stellen. Die Seite setzt die Uhrzeit fest auf 12.00 Uhr; für

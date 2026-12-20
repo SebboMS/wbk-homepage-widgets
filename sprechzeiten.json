@@ -22,7 +22,8 @@
     "von": "17.00",
     "bis": "18.30",
     "name": "Philipp Terwey",
-    "art": "allgemein"
+    "art": "allgemein",
+    "kennung": "pt"
    },
    {
     "tag": "Mittwoch",
@@ -61,13 +62,18 @@
  },
  "ausfaelle": [
   {
+   "von": "2026-12-20T00:00",
+   "bis": "2026-12-21T11:30",
+   "art": "hinweis",
+   "betrifft": [],
+   "hinweis": "In den Weihnachtsferien vom 23. Dezember 2026 bis 6. Januar 2027 finden keine Sprechstunden statt. Ab Donnerstag, 7. Januar, gelten wieder die regulären Sprechzeiten."
+  },
+  {
    "von": "2026-11-12T00:00",
-   "bis": "2026-11-23T11:30",
-   "art": "entfaellt",
-   "betrifft": [
-    "Annabelle Aufdemkamp"
-   ],
-   "hinweis": null
+   "bis": "2027-01-15T00:00",
+   "art": "hinweis",
+   "betrifft": [],
+   "hinweis": "Info- und Beratungsabend am Donnerstag, 14. Januar 2027, ab 18.00 Uhr in Münster (Uppenkampstiege 21). Du kannst dich dort informieren, beraten lassen und anmelden."
   },
   {
    "von": "2027-01-25T11:30",
@@ -79,31 +85,13 @@
    "hinweis": null
   },
   {
-   "von": "2026-11-13T13:30",
-   "bis": "2026-11-23T11:30",
-   "art": "entfaellt",
-   "betrifft": [
-    "Sebastian Aufdemkamp"
-   ],
-   "hinweis": null
-  },
-  {
-   "von": "2026-11-23T11:30",
-   "bis": "2026-12-19T00:00",
-   "art": "entfaellt",
-   "betrifft": [
-    "Sebastian Aufdemkamp"
-   ],
-   "hinweis": null
-  },
-  {
-   "von": "2026-11-29T00:00",
-   "bis": "2026-11-30T11:30",
+   "von": "2026-12-15T18:30",
+   "bis": "2026-12-22T18:30",
    "art": "faellt-aus",
    "betrifft": [
-    "Annabelle Aufdemkamp"
+    "Philipp Terwey"
    ],
-   "hinweis": "Am Montag, 30. November 2026, fällt die Sprechstunde von Annabelle Aufdemkamp aus. Bitte komm zu einer anderen Sprechzeit."
+   "hinweis": "Am Dienstag, 22. Dezember 2026, fällt die Sprechstunde von Philipp Terwey aus. Bitte komm zu einer anderen Sprechzeit."
   },
   {
    "von": "2027-01-07T14:30",
@@ -117,12 +105,7 @@
  ],
  "ferien": [
   {
-   "von": "2026-10-16T13:30",
-   "bis": "2026-11-02T00:00",
-   "hinweis": "In den Herbstferien vom 19. bis 30. Oktober 2026 finden keine Sprechstunden statt. Ab Montag, 2. November, gelten wieder die regulären Sprechzeiten."
-  },
-  {
-   "von": "2026-12-22T18:30",
+   "von": "2026-12-21T11:30",
    "bis": "2027-01-07T00:00",
    "hinweis": "In den Weihnachtsferien vom 23. Dezember 2026 bis 6. Januar 2027 finden keine Sprechstunden statt. Ab Donnerstag, 7. Januar, gelten wieder die regulären Sprechzeiten."
   }

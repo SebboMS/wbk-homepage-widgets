@@ -152,17 +152,34 @@ def lesen():
         ausfaelle.append({"von": datum(von), "bis": datum(bis), "art": art.get(klasse, "faellt-aus"),
                           "betrifft": betroffen, "hinweis": notiz})
 
-    # Ferienhinweise
-    ferien = []
+    # Ferienhinweise. „von“ sperrt auf der Homepage alle Termine. Hat das Banner ein früheres „zeigenAb“, kommt für die
+    # Zeit davor ein reiner Hinweis in die Ausfälle („art“: „hinweis“, „betrifft“ leer): Die Homepage zeigt ihn, sperrt
+    # aber keinen Termin (Sebastian, 20.12.2026: Ferienhinweis vorher sichtbar, die letzten Sprechstunden gelten weiter).
+    ferien, vorab = [], []
     for e in js_liste(roh, "ferienBanner"):
         fid = js_ids(js_feld(e, "id"))
-        von, bis = js_feld(e, "von"), js_feld(e, "bis")
+        von, bis, ab = js_feld(e, "von"), js_feld(e, "bis"), js_feld(e, "zeigenAb")
         if not (fid and von and bis):
             raise Fehler("Ferien-Eintrag unvollständig")
         b = re.search(rf'<div id="{fid[0]}"[^>]*>.*?<span class="db-text">(.*?)</span>', roh, re.S)
         if not b:
             raise Fehler(f"Ferien-Banner #{fid[0]} nicht gefunden")
         ferien.append({"von": datum(von), "bis": datum(bis), "hinweis": text(b.group(1))})
+        if ab and datum(ab) < datum(von):
+            vorab.append({"von": datum(ab), "bis": datum(von), "art": "hinweis", "betrifft": [], "hinweis": text(b.group(1))})
+
+    # Termin-Banner (Veranstaltungen wie der Info- und Beratungsabend) ebenfalls als reiner Hinweis über den
+    # Sprechzeiten, im selben Fenster wie im Widget (Sebastian, 20.12.2026: der Abend gehört auch zu den Beratungszeiten).
+    termine = []
+    for e in js_liste(roh, "terminBanner"):
+        tid = js_ids(js_feld(e, "id"))
+        von, bis = js_feld(e, "von"), js_feld(e, "bis")
+        if not (tid and von and bis):
+            raise Fehler("Termin-Eintrag unvollständig")
+        b = re.search(rf'<div id="{tid[0]}"[^>]*>.*?<span class="db-text">(.*?)</span>', roh, re.S)
+        if not b:
+            raise Fehler(f"Termin-Banner #{tid[0]} nicht gefunden")
+        termine.append({"von": datum(von), "bis": datum(bis), "art": "hinweis", "betrifft": [], "hinweis": text(b.group(1))})
 
     # Sommerpause (Ferienmodus des Widgets)
     hv = re.search(r"var holidayFrom\s*=\s*(new Date\([^)]*\))", roh)
@@ -178,7 +195,7 @@ def lesen():
         "muenster": {"ort": "Raum E.15 (Erdgeschoss, neben dem Sekretariat), Uppenkampstiege 21, Münster",
                      "termin": "ohne", "zeiten": muenster},
         "rheine": rheine,
-        "ausfaelle": ausfaelle,
+        "ausfaelle": vorab + termine + ausfaelle,
         "ferien": ferien,
         "sommerpause": sommerpause,
     }
