@@ -160,7 +160,9 @@ ersten Tages mit Sprechstunde danach. `zeigenAb` (seit 20.12.2026) zeigt den Hin
 die letzten Sprechstunden zu sperren. Anlass: Sebastian, 20.12.2026: Ohne Hinweis sah es aus, als fände
 am Freitag in den Ferien noch Beratung statt. Damit ist die frühere Regel (15.10.2026: Hinweis erst ab
 dem Ende der letzten Sprechstunde, sonst stehe er im Weg) aufgehoben; der Hinweis nennt die Ferientage und
-stört die Termine davor nicht. Wie lange vorher er künftig erscheinen soll, ist offen (offener Punkt).
+stört die Termine davor nicht. **`zeigenAb` liegt zwei Wochen vor dem ersten Ferientag** (Sebastian, 20.12.2026),
+z. B. erster Ferientag Mi 23.12.2026 → `zeigenAb: new Date(2026, 11, 9)` (bei Weihnachten 2026 kam die Regel zu
+spät, dort steht der 20.12.).
 Im Text die Werktage der Ferien nennen und den ersten Tag mit regulären Sprechzeiten. Ferientermine aus
 `unterrichtsplanung/semester-*.md` (Abschnitt „Rahmentermine“) im WBK-Ordner.
 
